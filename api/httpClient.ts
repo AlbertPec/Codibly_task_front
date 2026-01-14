@@ -1,4 +1,4 @@
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
+const BASE_URL = process.env.ENERGY_ANALYSIS_API_BASE_URL!;
 
 export async function httpGet<T>(
   endpoint: string,
