@@ -1,5 +1,5 @@
-import { httpGet } from "@/api/httpClient.ts";
-import { EnergyMix, ChargingRecommendation } from "@/types/energy.ts";
+import { httpGet } from "@/api/httpClient";
+import { EnergyMix, ChargingRecommendation } from "@/types/energy";
 
 export function getAverageEnergySources(): Promise<EnergyMix> {
   return httpGet<EnergyMix>("/energy-mix");

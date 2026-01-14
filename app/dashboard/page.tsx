@@ -5,8 +5,11 @@ import { ChargingWindowLength } from '@/components/forms/ChargingWindowLength';
 import { useAverageEnergySources } from '@/hooks/useAverageEnergySources';
 import { DailyEnergyMix } from '@/types/energy';
 
-export function Dashboard() {
+export default  function Dashboard() {
   const { data, loading, error } = useAverageEnergySources();
+
+  const days: DailyEnergyMix[] = data ? [data.today, data.tomorrow, data.afterTomorrow] : [];
+
 
   if (loading) {
     return <p>Loading energy mix data...</p>;
@@ -26,7 +29,7 @@ export function Dashboard() {
         <h3>Energy mix forecast</h3>
         <h4>Displays the UK's current and forecast energy generation mix.</h4>
         <div className="energy-mix-grid">
-          {data.map((day: DailyEnergyMix, index: number) => (
+          {days.map((day: DailyEnergyMix, index: number) => (
             <EnergyMixPieChart
               key = {day.date}
               data={day}

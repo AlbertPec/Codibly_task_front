@@ -12,7 +12,7 @@ export function useAverageEnergySources() {
   useEffect(() => {
     getAverageEnergySources()
       .then((res: EnergyMix) => {
-        setData([res.today, res.tomorrow, res.afterTomorrow]);
+        setData(res);
       })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
